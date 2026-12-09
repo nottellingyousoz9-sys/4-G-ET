@@ -1,15 +1,15 @@
 extends CharacterBody3D
 
-@export var acceleration := 17.0
-@export var max_speed := 30.0
-@export var brake_strength := 24.0
-@export var steering_strength := 1.7
-@export var drag := 5.0
+@export var acceleration: float = 17.0
+@export var max_speed: float = 30.0
+@export var brake_strength: float = 24.0
+@export var steering_strength: float = 1.7
+@export var drag: float = 5.0
 
-var drive_steer := 0.0
-var drive_throttle := 0.0
-var drive_brake := false
-var speed := 0.0
+var drive_steer: float = 0.0
+var drive_throttle: float = 0.0
+var drive_brake: bool = false
+var speed: float = 0.0
 
 func _physics_process(delta: float) -> void:
 	if drive_throttle > 0.0:
@@ -19,9 +19,9 @@ func _physics_process(delta: float) -> void:
 	else:
 		speed = move_toward(speed, 0.0, drag * delta)
 
-	var turn_factor := clamp(abs(speed) / 8.0, 0.0, 1.0)
+	var turn_factor: float = clampf(abs(speed) / 8.0, 0.0, 1.0)
 	rotate_y(-drive_steer * steering_strength * turn_factor * delta)
-	var forward := -global_transform.basis.z
+	var forward: Vector3 = -global_transform.basis.z
 	velocity.x = forward.x * speed
 	velocity.z = forward.z * speed
 	velocity.y -= 22.0 * delta
